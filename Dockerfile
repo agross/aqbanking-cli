@@ -1,4 +1,4 @@
-FROM alpine:3.24 AS build
+FROM alpine:3.25 AS build
 
 # renovate: datasource=github-tags depName=aqbanking/aqbanking
 ARG AQBANKING_VERSION=6.9.2
@@ -55,7 +55,7 @@ RUN make install
 COPY tests/export-regression/ /tmp/export-regression/
 RUN python3 /tmp/export-regression/verify.py /tmp/export-regression/securities.context
 
-FROM alpine:3.24
+FROM alpine:3.25
 
 RUN apk add \
         --no-cache \
